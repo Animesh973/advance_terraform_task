@@ -104,13 +104,34 @@ jobs:
           name: dev-plan
           path: .
      
+      
       - name: Verify DEV State Before Apply
         run: |
+          echo "========== DEV DEBUGGING =========="
+
+          echo "1. Current AWS identity:"
+          aws sts get-caller-identity
+
+          echo "2. Current Terraform workspace:"
           terraform workspace show
-          terraform state show aws_iam_role.vpc2_s3_role
-     
+
+          echo "3. Terraform resources in state:"
+          terraform state list
+
+          echo "4. Terraform version:"
+          terraform version
+
+          echo "5. Check DEV backend configuration:"
+          cat backend/dev.hcl
+
+      - name: Debug DEV Plan
+        run: |
+          echo "========== PLAN DEBUGGING =========="
+          terraform show dev.tfplan
+
       - name: Terraform Apply DEV
         run: terraform apply -input=false -auto-approve dev.tfplan
+
 
   # =========================
   # PROD PLAN
@@ -138,7 +159,7 @@ jobs:
           aws-region: ap-southeast-2
 
       - name: Terraform Init PROD
-        run: terraform init -input=false -backend-config=backend/prod.hcl
+        run: terraform init -input=false -reconfigure -backend-config=backend/prod.hcl
 
       - name: Terraform Validate
         run: terraform validate
