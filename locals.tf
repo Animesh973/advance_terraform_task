@@ -10,7 +10,7 @@ locals {
   vpc1_private_ip    = cidrhost(var.vpc1_private_subnet_cidr, 10)
   vpc2_private_ip    = cidrhost(var.private_subnet_cidr, 10)
 
-  bastion_source_cidr = "${local.bastion_private_ip}/32"
+  bastion_source_cidr      = "${local.bastion_private_ip}/32"
   vpc1_private_source_cidr = "${local.vpc1_private_ip}/32"
 
   # One map drives all subnet-to-route-table associations.

@@ -12,6 +12,6 @@ variable "route_table_ids" {
 }
 
 variable "tags" {
-  type = map(string)
+  type    = map(string)
   default = {}
 }

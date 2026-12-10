@@ -309,13 +309,13 @@ module "private_ec2" {
   instance_name = "${var.environment}-private-ec2"
   instance_type = var.instance_type
 
-  subnet_id          = module.private_subnet.subnet_id
-  security_group_id  = module.private_sg.security_group_id
-  key_name           = var.key_name
-  private_ip         = local.vpc2_private_ip
-  associate_public_ip = false
+  subnet_id            = module.private_subnet.subnet_id
+  security_group_id    = module.private_sg.security_group_id
+  key_name             = var.key_name
+  private_ip           = local.vpc2_private_ip
+  associate_public_ip  = false
   iam_instance_profile = aws_iam_instance_profile.vpc2_s3_profile.name
-  environment        = var.environment
+  environment          = var.environment
 }
 
 # -------------------- S3 Gateway Endpoint --------------------
