@@ -12,6 +12,7 @@ resource "aws_security_group" "sg" {
 # Allow SSH from the specified source
 
 resource "aws_vpc_security_group_ingress_rule" "ssh" {
+  
   security_group_id = aws_security_group.sg.id
 
   description = "Allow SSH from approved source"

@@ -1,8 +1,15 @@
 environment = "dev"
 aws_region  = "ap-southeast-2"
 
-vpc1_cidr = "10.0.0.0/16"
-vpc2_cidr = "10.200.0.0/16"
+vpcs = {
+  vpc1 = {
+    cidr_block = "10.0.0.0/16"
+  }
+
+  vpc2 = {
+    cidr_block = "10.200.0.0/16"
+  }
+}
 
 public_subnet_cidr       = "10.0.1.0/24"
 private_subnet_cidr      = "10.200.2.0/24"

@@ -1,35 +1,76 @@
+
 locals {
   common_tags = {
     Environment = var.environment
     ManagedBy   = "Terraform"
   }
 
-  # The existing EC2 private IP pattern from the saved DEV and PROD files:
-  # reserve host number 10 in each configured subnet.
-  bastion_private_ip = cidrhost(var.public_subnet_cidr, 10)
-  vpc1_private_ip    = cidrhost(var.vpc1_private_subnet_cidr, 10)
-  vpc2_private_ip    = cidrhost(var.private_subnet_cidr, 10)
+  bastion_private_ip = cidrhost(var.subnets["vpc1_public"].cidr_block, 10)
+  vpc1_private_ip    = cidrhost(var.subnets["vpc1_private"].cidr_block, 10)
+  vpc2_private_ip    = cidrhost(var.subnets["vpc2_private"].cidr_block, 10)
 
   bastion_source_cidr      = "${local.bastion_private_ip}/32"
   vpc1_private_source_cidr = "${local.vpc1_private_ip}/32"
 
-  # One map drives all subnet-to-route-table associations.
   route_table_associations = {
     vpc1_public = {
-      subnet_id      = module.public_subnet.subnet_id
-      route_table_id = module.public_route_table.route_table_id
+      subnet_id      = module.subnet["vpc1_public"].subnet_id
+      route_table_id = module.route_table["vpc1_public"].route_table_id
+    }
+
+    vpc1_private = {
+      subnet_id      = module.subnet["vpc1_private"].subnet_id
+      route_table_id = module.route_table["vpc1_private"].route_table_id
+    }
+
+    vpc2_public = {
+      subnet_id      = module.subnet["vpc2_public"].subnet_id
+      route_table_id = module.route_table["vpc2_public"].route_table_id
+    }
+
+    vpc2_private = {
+      subnet_id      = module.subnet["vpc2_private"].subnet_id
+      route_table_id = module.route_table["vpc2_private"].route_table_id
+    }
+  }
+  internet_gateways = {
+    vpc1 = {
+      vpc_key = "vpc1"
+      name    = "${var.environment}-vpc1-igw"
+    }
+    vpc2 = {
+      vpc_key = "vpc2"
+      name    = "${var.environment}-vpc2-igw"
+    }
+  }
+  route_tables = {
+    vpc1_public = {
+      vpc_key = "vpc1"
+      name    = "${var.environment}-vpc1-public-rt"
     }
     vpc1_private = {
-      subnet_id      = module.private_subnet_vpc1.subnet_id
-      route_table_id = module.vpc1_private_route_table.route_table_id
+      vpc_key = "vpc1"
+      name    = "${var.environment}-vpc1-private-rt"
     }
     vpc2_public = {
-      subnet_id      = module.public_subnet_vpc2.subnet_id
-      route_table_id = module.vpc2_public_route_table.route_table_id
+      vpc_key = "vpc2"
+      name    = "${var.environment}-vpc2-public-rt"
     }
     vpc2_private = {
-      subnet_id      = module.private_subnet.subnet_id
-      route_table_id = module.private_route_table.route_table_id
+      vpc_key = "vpc2"
+      name    = "${var.environment}-vpc2-private-rt"
+    }
+
+  }
+
+  nat_gateways = {
+    vpc1 = {
+      subnet_key = "vpc1_public"
+      name       = "${var.environment}-vpc1-nat"
+    }
+    vpc2_nat = {
+      subnet_key = "vpc2_public"
+      name       = "${var.environment}-vpc2-nat"
     }
   }
 }

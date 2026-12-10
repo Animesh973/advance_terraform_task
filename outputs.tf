@@ -7,35 +7,35 @@ output "aws_region" {
 }
 
 output "vpc1_id" {
-  value = module.vpc1.vpc_id
+  value = module.vpc["vpc1"].vpc_id
 }
 
 output "vpc2_id" {
-  value = module.vpc2.vpc_id
+  value = module.vpc["vpc2"].vpc_id
 }
 
 output "vpc1_cidr" {
-  value = module.vpc1.vpc_cidr
+  value = module.vpc["vpc1"].vpc_cidr
 }
 
 output "vpc2_cidr" {
-  value = module.vpc2.vpc_cidr
+  value = module.vpc["vpc2"].vpc_cidr
 }
 
 output "vpc1_public_subnet_id" {
-  value = module.public_subnet.subnet_id
+  value = module.subnet["vpc1_public"].subnet_id
 }
 
 output "vpc1_private_subnet_id" {
-  value = module.private_subnet_vpc1.subnet_id
+  value = module.subnet["vpc1_private"].subnet_id
 }
 
 output "vpc2_public_subnet_id" {
-  value = module.public_subnet_vpc2.subnet_id
+  value = module.subnet["vpc2_public"].subnet_id
 }
 
 output "vpc2_private_subnet_id" {
-  value = module.private_subnet.subnet_id
+  value = module.subnet["vpc2_private"].subnet_id
 }
 
 output "internet_gateway_id" {
@@ -43,15 +43,15 @@ output "internet_gateway_id" {
 }
 
 output "vpc2_internet_gateway_id" {
-  value = module.vpc2_igw.igw_id
+  value = module.internet_gateway["vpc2"].igw_id
 }
 
 output "public_route_table_id" {
-  value = module.public_route_table.route_table_id
+  value = module.route_table["vpc1_public"].route_table_id
 }
 
 output "private_route_table_id" {
-  value = module.private_route_table.route_table_id
+  value = module.route_table["vpc2_private"].route_table_id   
 }
 
 output "bastion_security_group_id" {
@@ -95,17 +95,17 @@ output "vpc1_private_instance_ip" {
 }
 
 output "vpc1_nat_gateway_id" {
-  value = module.vpc1_nat.nat_gateway_id
+  value = module.nat["vpc1"].nat_gateway_id
 }
 
 output "vpc1_nat_public_ip" {
-  value = module.vpc1_nat.nat_public_ip
+  value = module.nat["vpc1"].nat_public_ip
 }
 
 output "vpc2_nat_gateway_id" {
-  value = module.vpc2_nat.nat_gateway_id
+  value = module.nat["vpc2"].nat_gateway_id
 }
 
 output "vpc2_nat_public_ip" {
-  value = module.vpc2_nat.nat_public_ip
+  value = module.nat["vpc2"].nat_public_ip
 }

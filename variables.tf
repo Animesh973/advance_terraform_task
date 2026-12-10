@@ -1,3 +1,4 @@
+
 variable "environment" {
   type        = string
   description = "Deployment environment: dev or prod."
@@ -13,39 +14,30 @@ variable "aws_region" {
   description = "AWS region for this environment."
 }
 
-variable "vpc1_cidr" {
-  type        = string
-  description = "CIDR range for VPC1."
+# VPC configuration 
+variable "vpcs" {
+  description = "VPC configurations for each VPC."
+
+  type = map(object({
+    cidr_block = string
+  }))
 }
 
-variable "vpc2_cidr" {
-  type        = string
-  description = "CIDR range for VPC2."
-}
+# Subnet configuration 
+variable "subnets" {
+  description = "Public and private subnet configurations."
 
-variable "public_subnet_cidr" {
-  type        = string
-  description = "Public subnet CIDR in VPC1."
-}
-
-variable "private_subnet_cidr" {
-  type        = string
-  description = "Private subnet CIDR in VPC2."
-}
-
-variable "vpc1_private_subnet_cidr" {
-  type        = string
-  description = "Private subnet CIDR in VPC1."
-}
-
-variable "vpc2_public_subnet_cidr" {
-  type        = string
-  description = "Public subnet CIDR in VPC2."
+  type = map(object({
+    vpc_key           = string
+    cidr_block        = string
+    availability_zone = string
+    map_public_ip     = bool
+  }))
 }
 
 variable "admin_cidr" {
   type        = string
-  description = "Administrator public IP in CIDR notation"
+  description = "Administrator public IP in CIDR notation."
 }
 
 variable "key_name" {
