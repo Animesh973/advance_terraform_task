@@ -128,7 +128,7 @@ jobs:
         run: terraform validate
 
       - name: Terraform Plan PROD
-         run: |
+        run: |
           terraform plan \
             -var-file="environments/prod.tfvars" \
             -var="admin_cidr=${{ secrets.ADMIN_CIDR }}" \
