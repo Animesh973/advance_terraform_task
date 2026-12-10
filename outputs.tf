@@ -39,7 +39,7 @@ output "vpc2_private_subnet_id" {
 }
 
 output "internet_gateway_id" {
-  value = module.internet_gateway.igw_id
+  value = module.internet_gateway["vpc1"].igw_id
 }
 
 output "vpc2_internet_gateway_id" {
@@ -103,9 +103,9 @@ output "vpc1_nat_public_ip" {
 }
 
 output "vpc2_nat_gateway_id" {
-  value = module.nat["vpc2"].nat_gateway_id
+  value = module.nat["vpc2_nat"].nat_gateway_id
 }
 
 output "vpc2_nat_public_ip" {
-  value = module.nat["vpc2"].nat_public_ip
+  value = module.nat["vpc2_nat"].nat_public_ip
 }

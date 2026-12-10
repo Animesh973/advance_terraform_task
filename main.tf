@@ -89,7 +89,7 @@ module "route_table" {
   for_each = local.route_tables
 
   vpc_id           = module.vpc[each.value.vpc_key].vpc_id
-  route_table_name = each.value.Name
+  route_table_name = each.value.name
   environment      = var.environment
 }
 
@@ -155,7 +155,7 @@ resource "aws_route" "vpc1_private_internet" {
 resource "aws_route" "vpc2_private_internet" {
   route_table_id         = module.route_table["vpc2_private"].route_table_id
   destination_cidr_block = "0.0.0.0/0"
-  nat_gateway_id         = module.nat["vpc2"].nat_gateway_id
+  nat_gateway_id = module.nat["vpc2_nat"].nat_gateway_id
 }
 # SECURITY GROUPS
 
