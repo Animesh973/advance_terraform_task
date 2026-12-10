@@ -29,13 +29,6 @@ jobs:
         with:
           terraform_version: 1.11.4
 
-      - name: Configure DEV AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ap-southeast-2
-
       - name: Terraform Format
         run: terraform fmt -check -recursive
 
@@ -88,13 +81,6 @@ jobs:
         with:
           terraform_version: 1.11.4
 
-      - name: Configure DEV AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ap-southeast-2
-
       - name: Terraform Init DEV
         run: terraform init -input=false -reconfigure -backend-config=backend/dev.hcl
 
@@ -129,13 +115,6 @@ jobs:
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.11.4
-
-      - name: Configure PROD AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ap-southeast-2
 
       - name: Terraform Init PROD
         run: terraform init -input=false -reconfigure -backend-config=backend/prod.hcl
@@ -176,13 +155,6 @@ jobs:
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.11.4
-
-      - name: Configure PROD AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ap-southeast-2
 
       - name: Terraform Init PROD
         run: terraform init -input=false -backend-config=backend/prod.hcl
