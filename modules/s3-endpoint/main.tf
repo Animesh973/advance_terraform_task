@@ -6,4 +6,5 @@ resource "aws_vpc_endpoint" "s3" {
   route_table_ids = var.route_table_ids
 
   tags = var.tags
+
 }

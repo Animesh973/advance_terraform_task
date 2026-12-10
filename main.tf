@@ -348,9 +348,9 @@ resource "aws_iam_role" "vpc2_s3_role" {
   })
 
   tags = local.common_tags
-  lifecycle {
-    prevent_destroy = true
-  }
+#   lifecycle {
+#     prevent_destroy = true
+#   }
 }
 
 resource "aws_iam_role_policy" "vpc2_s3_policy" {
