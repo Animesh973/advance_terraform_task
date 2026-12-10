@@ -96,16 +96,21 @@ jobs:
           aws-region: ap-southeast-2
 
       - name: Terraform Init DEV
-        run: terraform init -input=false -backend-config=backend/dev.hcl
+        run: terraform init -input=false -reconfigure -backend-config=backend/dev.hcl
 
       - name: Download DEV plan
         uses: actions/download-artifact@v4
         with:
           name: dev-plan
           path: .
-
+     
+      - name: Verify DEV State Before Apply
+        run: |
+          terraform workspace show
+          terraform state show aws_iam_role.vpc2_s3_role
+     
       - name: Terraform Apply DEV
-        run: terraform apply -input=false dev.tfplan
+        run: terraform apply -input=false -auto-approve dev.tfplan
 
   # =========================
   # PROD PLAN
