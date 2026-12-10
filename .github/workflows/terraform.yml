@@ -41,7 +41,18 @@ jobs:
 
       - name: Terraform Init DEV
         run: terraform init -input=false -backend-config=backend/dev.hcl
+   
+      - name: Verify DEV Terraform State
+        run: |
+          echo "Checking AWS account..."
+          aws sts get-caller-identity
 
+          echo "Checking Terraform workspace..."
+          terraform workspace show
+
+          echo "Checking IAM role in Terraform state..."
+          terraform state list | grep "aws_iam_role.vpc2_s3_role" || echo "IAM ROLE NOT FOUND IN STATE"
+     
       - name: Terraform Validate
         run: terraform validate
 
