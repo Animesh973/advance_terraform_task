@@ -1,0 +1,181 @@
+name: Terraform DEV and PROD CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  # =========================
+  # DEV PLAN
+  # =========================
+
+  plan-dev:
+    name: Plan DEV
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.11.4
+
+      - name: Configure DEV AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-southeast-2
+
+      - name: Terraform Format
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Init DEV
+        run: terraform init -input=false -backend-config=backend/dev.hcl
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Terraform Plan DEV
+        run: |
+          terraform plan \
+            -var-file="environments/dev.tfvars" \
+            -var="admin_cidr=${{ secrets.ADMIN_CIDR }}" \
+            -out=dev.tfplan
+
+      - name: Upload DEV plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev-plan
+          path: dev.tfplan
+          retention-days: 1
+
+  # =========================
+  # DEV APPLY
+  # =========================
+
+  apply-dev:
+    name: Apply DEV
+    runs-on: ubuntu-latest
+    needs: plan-dev
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.11.4
+
+      - name: Configure DEV AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-southeast-2
+
+      - name: Terraform Init DEV
+        run: terraform init -input=false -backend-config=backend/dev.hcl
+
+      - name: Download DEV plan
+        uses: actions/download-artifact@v4
+        with:
+          name: dev-plan
+          path: .
+
+      - name: Terraform Apply DEV
+        run: terraform apply -input=false dev.tfplan
+
+  # =========================
+  # PROD PLAN
+  # =========================
+
+  plan-prod:
+    name: Plan PROD
+    runs-on: ubuntu-latest
+    needs: apply-dev
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.11.4
+
+      - name: Configure PROD AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-southeast-2
+
+      - name: Terraform Init PROD
+        run: terraform init -input=false -backend-config=backend/prod.hcl
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Terraform Plan PROD
+         run: |
+          terraform plan \
+            -var-file="environments/prod.tfvars" \
+            -var="admin_cidr=${{ secrets.ADMIN_CIDR }}" \
+            -out=prod.tfplan
+
+      - name: Upload PROD plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: prod-plan
+          path: prod.tfplan
+          retention-days: 1
+
+  # =========================
+  # PROD APPLY
+  # =========================
+
+  apply-prod:
+    name: Apply PROD
+    runs-on: ubuntu-latest
+    needs: plan-prod
+
+    environment: production
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.11.4
+
+      - name: Configure PROD AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-southeast-2
+
+      - name: Terraform Init PROD
+        run: terraform init -input=false -backend-config=backend/prod.hcl
+
+      - name: Download PROD plan
+        uses: actions/download-artifact@v4
+        with:
+          name: prod-plan
+          path: .
+
+      - name: Terraform Apply PROD
+        run: terraform apply -input=false prod.tfplan

@@ -9,7 +9,6 @@ private_subnet_cidr      = "10.200.2.0/24"
 vpc1_private_subnet_cidr = "10.0.2.0/24"
 vpc2_public_subnet_cidr  = "10.200.1.0/24"
 
-admin_cidr    = "115.246.57.124/32"
 key_name      = "devops-key"
 instance_type = "t3.micro"
 
