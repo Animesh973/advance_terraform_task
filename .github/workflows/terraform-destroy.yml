@@ -18,7 +18,7 @@ jobs:
 
   destroy-plan:
     name: Generate Destroy Plan
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, terraform]
 
     env:
       TF_ENV: ${{ inputs.environment }}
@@ -64,7 +64,7 @@ jobs:
   destroy-apply:
     name: Approve and Destroy Infrastructure
     needs: destroy-plan
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, terraform]
 
     environment:
       name: ${{ inputs.environment == 'prod' && 'production' || 'development' }}

@@ -18,7 +18,7 @@ jobs:
 
   plan-dev:
     name: Plan DEV
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, terraform]
 
     steps:
       - name: Checkout repository
@@ -76,7 +76,7 @@ jobs:
 
   apply-dev:
     name: Apply DEV
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, terraform]
     needs: plan-dev
 
     steps:
@@ -104,34 +104,13 @@ jobs:
           name: dev-plan
           path: .
      
-      
       - name: Verify DEV State Before Apply
         run: |
-          echo "========== DEV DEBUGGING =========="
-
-          echo "1. Current AWS identity:"
-          aws sts get-caller-identity
-
-          echo "2. Current Terraform workspace:"
+          echo "Current workspace:"
           terraform workspace show
-
-          echo "3. Terraform resources in state:"
-          terraform state list
-
-          echo "4. Terraform version:"
-          terraform version
-
-          echo "5. Check DEV backend configuration:"
-          cat backend/dev.hcl
-
-      - name: Debug DEV Plan
-        run: |
-          echo "========== PLAN DEBUGGING =========="
-          terraform show dev.tfplan
-
+      
       - name: Terraform Apply DEV
         run: terraform apply -input=false -auto-approve dev.tfplan
-
 
   # =========================
   # PROD PLAN
@@ -139,7 +118,7 @@ jobs:
 
   plan-prod:
     name: Plan PROD
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, terraform]
     needs: apply-dev
 
     steps:
@@ -184,7 +163,7 @@ jobs:
 
   apply-prod:
     name: Apply PROD
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, terraform]
     needs: plan-prod
 
     environment: production
