@@ -155,7 +155,7 @@ resource "aws_route" "vpc1_private_internet" {
 resource "aws_route" "vpc2_private_internet" {
   route_table_id         = module.route_table["vpc2_private"].route_table_id
   destination_cidr_block = "0.0.0.0/0"
-  nat_gateway_id = module.nat["vpc2_nat"].nat_gateway_id
+  nat_gateway_id         = module.nat["vpc2_nat"].nat_gateway_id
 }
 # SECURITY GROUPS
 
