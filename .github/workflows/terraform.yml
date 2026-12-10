@@ -40,7 +40,7 @@ jobs:
         run: terraform fmt -check -recursive
 
       - name: Terraform Init DEV
-        run: terraform init -input=false -backend-config=backend/dev.hcl
+        run: terraform init -input=false -reconfigure -backend-config=backend/dev.hcl
    
       - name: Verify DEV Terraform State
         run: |
