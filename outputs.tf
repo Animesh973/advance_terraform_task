@@ -51,7 +51,7 @@ output "public_route_table_id" {
 }
 
 output "private_route_table_id" {
-  value = module.route_table["vpc2_private"].route_table_id   
+  value = module.route_table["vpc2_private"].route_table_id
 }
 
 output "bastion_security_group_id" {
